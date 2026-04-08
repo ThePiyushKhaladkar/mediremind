@@ -1,0 +1,24 @@
+{
+  "overview": "MediRemind is a smart healthcare management system that helps users track medicines, manage doctor appointments, and monitor adherence through a clean dashboard with reminders and analytics.",
+  "features": [
+    "Internet Identity authentication with protected routes",
+    "Dashboard with Daily Progress, Streak, Weekly Adherence, and Total Medicines cards",
+    "Medicine scheduling: add/edit/delete medicines with dosage, frequency, and times",
+    "Mark medicines as taken with daily completion tracking",
+    "Doctor appointment management: add/edit/delete with doctor name, date, time, and notes",
+    "History module with past medicines and appointments, filterable by date",
+    "In-app toast and browser notifications when medicine reminders trigger (polling-based)",
+    "Weekly adherence bar chart showing medicines taken vs. scheduled per day",
+    "Light green medical theme, responsive layout with collapsible sidebar"
+  ],
+  "category": "productivity",
+  "tags": [
+    "healthcare",
+    "medicine",
+    "reminders",
+    "appointments",
+    "dashboard",
+    "health-tracking"
+  ],
+  "last_updated": "2026-04-08T18:27:21.805Z"
+}

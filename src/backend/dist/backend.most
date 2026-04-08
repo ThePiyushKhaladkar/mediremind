@@ -1,0 +1,57 @@
+// Version: 1.0.0
+type Appointment__198984327 =
+  {
+    createdAt : Timestamp__301639476;
+    date : ISODate__655725158;
+    doctorName : Text;
+    id : Nat;
+    notes : Text;
+    owner : UserId__158757552;
+    time : HHMMTime__1020333719
+  };
+type Frequency__335450693 = {#daily; #weekly};
+type HHMMTime__1020333719 = Text;
+type ISODate__655725158 = Text;
+type MedicineRecord__895661032 =
+  {
+    medicineId : Nat;
+    owner : UserId__158757552;
+    takenAt : Timestamp__301639476
+  };
+type Medicine__431483354 =
+  {
+    createdAt : Timestamp__301639476;
+    dosage : Text;
+    frequency : Frequency__335450693;
+    id : Nat;
+    isActive : Bool;
+    name : Text;
+    owner : UserId__158757552;
+    scheduledTimes : [HHMMTime__1020333719]
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+actor {
+  stable appointments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Appointment__198984327]];
+      var elementIndex : Nat__490723111
+    };
+  stable medicineRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MedicineRecord__895661032]];
+      var elementIndex : Nat__490723111
+    };
+  stable medicines :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Medicine__431483354]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextAppointmentId : Nat;
+  stable var nextMedicineId : Nat
+};

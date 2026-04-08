@@ -1,0 +1,79 @@
+type WeeklyAdherenceDay = 
+ record {
+   date: ISODate;
+   scheduled: nat;
+   taken: nat;
+ };
+type UserId = principal;
+type Timestamp = int;
+type MedicineInput = 
+ record {
+   dosage: text;
+   frequency: Frequency;
+   name: text;
+   scheduledTimes: vec HHMMTime;
+ };
+type MedicineHistoryEntry = 
+ record {
+   medicine: Medicine;
+   takenAt: Timestamp;
+ };
+type Medicine = 
+ record {
+   createdAt: Timestamp;
+   dosage: text;
+   frequency: Frequency;
+   id: nat;
+   isActive: bool;
+   name: text;
+   owner: UserId;
+   scheduledTimes: vec HHMMTime;
+ };
+type ISODate = text;
+type HHMMTime = text;
+type Frequency = 
+ variant {
+   daily;
+   weekly;
+ };
+type DailyProgress = 
+ record {
+   taken: nat;
+   total: nat;
+ };
+type AppointmentInput = 
+ record {
+   date: ISODate;
+   doctorName: text;
+   notes: text;
+   time: HHMMTime;
+ };
+type Appointment = 
+ record {
+   createdAt: Timestamp;
+   date: ISODate;
+   doctorName: text;
+   id: nat;
+   notes: text;
+   owner: UserId;
+   time: HHMMTime;
+ };
+service : {
+  addAppointment: (input: AppointmentInput) -> (Appointment);
+  addMedicine: (input: MedicineInput) -> (Medicine);
+  deleteAppointment: (id: nat) -> (bool);
+  deleteMedicine: (id: nat) -> (bool);
+  getAppointmentHistory: (fromDate: text, toDate: text) ->
+   (vec Appointment) query;
+  getAppointments: () -> (vec Appointment) query;
+  getCurrentStreak: () -> (nat) query;
+  getDailyProgress: () -> (DailyProgress) query;
+  getMedicineHistory: (fromDate: text, toDate: text) ->
+   (vec MedicineHistoryEntry) query;
+  getMedicines: () -> (vec Medicine) query;
+  getUpcomingAppointments: () -> (vec Appointment) query;
+  getWeeklyAdherence: () -> (vec WeeklyAdherenceDay) query;
+  recordMedicineTaken: (medicineId: nat, takenAt: int) -> (bool);
+  updateAppointment: (id: nat, input: AppointmentInput) -> (bool);
+  updateMedicine: (id: nat, input: MedicineInput) -> (bool);
+}
